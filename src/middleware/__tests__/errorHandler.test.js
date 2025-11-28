@@ -6,8 +6,12 @@ describe('errorHandler', () => {
   let req;
   let res;
   let next;
+  let consoleSpy;
 
   beforeEach(() => {
+    // Mock console.error to prevent noise in test output
+    consoleSpy = jest.spyOn(console, 'error').mockImplementation();
+
     req = {
       path: '/api/v1/test',
       method: 'GET'
@@ -17,6 +21,10 @@ describe('errorHandler', () => {
       json: jest.fn()
     };
     next = jest.fn();
+  });
+
+  afterEach(() => {
+    consoleSpy.mockRestore();
   });
 
   describe('production environment', () => {
@@ -91,7 +99,6 @@ describe('errorHandler', () => {
   });
 
   it('should log error details', () => {
-    const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
     const error = new Error('Test error');
 
     errorHandler(error, req, res, next);
@@ -103,7 +110,5 @@ describe('errorHandler', () => {
       method: 'GET',
       timestamp: expect.any(String)
     });
-
-    consoleSpy.mockRestore();
   });
 });

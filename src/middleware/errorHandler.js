@@ -9,6 +9,7 @@
  * @param {import('express').Response} res - Express response object
  * @param {import('express').NextFunction} next - Express next function
  */
+// eslint-disable-next-line no-unused-vars
 function errorHandler(err, req, res, next) {
   const isDevelopment = process.env.NODE_ENV !== 'production';
 

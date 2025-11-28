@@ -12,7 +12,8 @@
     "format:check": "prettier --check \"src/**/*.js\" \"scripts/**/*.js\"",
     "test": "jest",
     "test:watch": "jest --watchAll",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "prepare": "husky"
   },
   "repository": {
     "type": "git",
@@ -36,10 +37,12 @@
   },
   "devDependencies": {
     "@mapbox/eslint-config-mapbox": "^2.0.1",
-    "eslint": "^9.39.1",
+    "eslint": "^8.57.1",
     "eslint-plugin-node": "^9.1.0",
     "faker": "^5.5.3",
+    "husky": "^9.1.7",
     "jest": "^30.2.0",
+    "lint-staged": "^16.2.7",
     "nodemon": "^3.0.1",
     "prettier": "^3.6.2",
     "supertest": "^4.0.2"
@@ -51,7 +54,10 @@
     "extends": "@mapbox/eslint-config-mapbox",
     "overrides": [
       {
-        "files": "test/**",
+        "files": [
+          "**/__tests__/**/*.js",
+          "**/*.test.js"
+        ],
         "env": {
           "jest": true
         }
@@ -82,6 +88,12 @@
   "nodemonConfig": {
     "ignore": [
       "*.db.json"
+    ]
+  },
+  "lint-staged": {
+    "*.js": [
+      "eslint --fix",
+      "prettier --write"
     ]
   }
 }
