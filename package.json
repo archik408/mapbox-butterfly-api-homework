@@ -1,5 +1,5 @@
 {
-  "name": "butterfly-api-homework",
+  "name": "mapbox-butterfly-api-homework",
   "version": "1.0.0",
   "description": "An API for butterflies",
   "main": "index.js",
@@ -19,8 +19,8 @@
     "type": "git",
     "url": "git+https://github.com/mapbox/butterfly-api-homework.git"
   },
-  "author": "mapbox",
-  "license": "UNLICENSED",
+  "author": "Artur Basak",
+  "license": "SEE LICENSE IN LICENSE",
   "bugs": {
     "url": "https://github.com/mapbox/butterfly-api-homework/issues"
   },
